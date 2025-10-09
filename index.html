@@ -1,92 +1,98 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Matheus Oliveira Costa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto&family=Playfair+Display&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <main>
-    <header>
-        <h1>Matheus Oliveira Costa</h1>
-        <figure id="matheus">
-            <img src="./imagens/transferir.jpg" alt="perfil" height="200">
-            <figcaption>
-                Dono desse Curriculum Vitae
-            </figcaption>
-        </figure>
-    </header>
 
-     <section>
-        <h2>Informações de contato</h2><div class="container">
-        <img src="./icons/email2.png" alt="email" class="icon">
-        </div>    
-           <p><a href="mailto:matheusoliveiracosta@alunos.utfpr.edu.br?subject=Assunto%20da%20mensagem&body=Prezado%20Matheus,%0A%0AEscreva%20sua%20mensagem%20aqui." target="_blank">E-mail</a></p> 
-        <div class="container"> 
-        <img src="./icons/linkedin2.png" alt="linkedin" class="icon">
-        </div>
-           <p><a href="https://www.linkedin.com/in/matheus-oliveira-costa-9b81352b0/" target="_blank">linkedin</a></p> 
-        <div class="container">
-        <img src="./icons/home2.png" alt="home" class="icon">
-        </div>
-        <p class="obliquo">Bandeirantes, Paraná</p>
-     </section>
+    <div class="resume-container">
+        <aside class="sidebar">
+            <figure id="matheus">
+                <img src="./imagens/transferir.jpg" alt="perfil">
+                <figcaption>Dono desse Curriculum Vitae</figcaption>
+            </figure>
 
-    <section>
-        <h2>Resumo</h2>
-        <p class="italic">Sou estudante universitário de engenharia de software no 4º período, possuo apenas experiências informais como projetos pessoais entre os quais: Desenvolvimento Web de formulário de registro de usuário, menu web de cafeteria, página web de um tributo, documentação web técnica de python, desenvolvimento de banco de dados com mySQL, Projeto de registro e venda de carros com Java e Swing.</p>
-    </section>
+            <section>
+                <h2>Resumo</h2>
+                <p class="italic">Sou estudante universitário de engenharia de software no 4º período, possuo apenas experiências informais como projetos pessoais entre os quais: Desenvolvimento Web de formulário de registro de usuário, menu web de cafeteria, página web de um tributo, documentação web técnica de python, desenvolvimento de banco de dados com mySQL, Projeto de registro e venda de carros com Java e Swing.</p>
+            </section>
+            
+            <section>
+                <h2>Habilidades</h2>
+                <ol id="hab">
+                    <li>Desenvolvimento full-stack</li>
+                    <li>Git/Github</li>
+                    <li>Java</li>
+                    <li>HTML, CSS, Javascript</li>
+                </ol>
+            </section>
 
-    <section>
-        <div id="icon">
-        <h2>ODS que pretendo contribuir</h2>
-        <figure>
-            <img src="./imagens/vida_terrestre.svg" alt="vida" height="180">
-        </figure>
-        </div>
-    </section>
+            <section>
+                <h2>Hobbies</h2>
+                <ul id="hob">
+                    <li>Estudar</li>
+                    <li>Cozinhar</li>
+                    <li>Desenhar</li>
+                </ul>
+            </section>
+        </aside>
 
-    <section>
-        <h2>Habilidades</h2>
-        <ol id="hab">
-            <li>Desenvolvimento full-stack</li>
-            <li>Git/Github</li>
-            <li>Java</li>
-            <li>HTML, CSS, Javascript</li>
-        </ol>
-    </section>
+        <main class="main-content">
+            <header>
+                <h1>Matheus Oliveira Costa</h1>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <img src="./icons/email2.png" alt="email" class="icon">
+                        <a href="mailto:matheusoliveiracosta@alunos.utfpr.edu.br" target="_blank">E-mail</a>
+                    </div>
+                    <div class="contact-item">
+                        <img src="./icons/linkedin2.png" alt="linkedin" class="icon">
+                        <a href="https://www.linkedin.com/in/matheus-oliveira-costa-9b81352b0/" target="_blank">LinkedIn</a>
+                    </div>
+                    <div class="contact-item">
+                        <img src="./icons/home2.png" alt="home" class="icon">
+                        <p class="obliquo">Bandeirantes, Paraná</p>
+                    </div>
+                </div>
+            </header>
 
-    <section>
-        <h2>Educação</h2>
-        <ul id="educacao">
-            <li>Ensino Médio Completo</li>
-            <li>2020 - 2023</li>
-            <li>Cursando Bacharelado Engenharia de software</li>
-            <li>2024-1 - 2028-1</li>
-        </ul>
-    </section>
+            <section>
+                <h2>Educação</h2>
+                <ul id="educacao">
+                    <li>
+                        <strong>Curso:</strong> Bacharelado Engenharia de Software <br>
+                        <strong>Período:</strong> 2024-1 - 2028-1
+                    </li>
+                    <li>
+                        <strong>Formação:</strong> Ensino Médio Completo <br>
+                        <strong>Período:</strong> 2020 - 2023
+                    </li>
+                </ul>
+            </section>
 
-    <section>
-        <h2>Hobbies</h2>
-        <ul id="hob">
-            <li>Estudar</li>
-            <li>Cozinhar</li>
-            <li>Desenhar</li>
-        </ul>
-    </section>
+            <section>
+                <h2>Links Adicionais</h2>
+                <ul id="linksad">
+                    <li><a href="https://github.com/MatheusOliveiraCosta" target="_blank">Github</a></li>
+                </ul>
+            </section>
+            
+            <section>
+                <h2>ODS que pretendo contribuir</h2>
+                <figure class="ods-image">
+                    <img src="./imagens/vida_terrestre.svg" alt="vida" height="100">
+                </figure>
+            </section>
 
-    <section>
-        <h2>Links Adicionais</h2>
-        <ul id="linksad">
-            <li><a href="https://github.com/MatheusOliveiraCosta" target="_blank">Github</a></li>
-        </ul>
-        
-    </section>
-    <footer class="bold">
-        <p>CV - Matheus Costa - 2025</p>
-    </footer>
-    </main>
+            <footer class="bold">
+                <p>CV - Matheus Costa - 2025</p>
+            </footer>
+        </main>
+    </div>
+
 </body>
 </html>

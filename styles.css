@@ -1,103 +1,174 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
-
 body {
-    background-color: #121826;   
-    color: #F3F4F6;             
-    font-family: 'Poppins', sans-serif; 
+    background-color: #f0f0f0;
+    font-family: 'Poppins', sans-serif;
+    color: #333;
     margin: 0;
-    padding: 0;
+    padding: 20px;
+    font-size: 14px;
+}
+
+.resume-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sidebar {
+    background-color: #00246b;
+    color: #F3F4F6;
+    padding: 30px;
+    flex: 1;
+    max-width: 35%;
+}
+
+#matheus {
     text-align: center;
-}
-
-main {
-    max-width: 900px;       
-    margin: 0 auto;         
-    padding: 20px;
-}
-
-h1, h2 {
-    font-family: Georgia, serif; 
-}
-
-section {
-    padding: 20px;
     margin-bottom: 20px;
 }
 
-
-#matheus {
-    border: 2px solid #60A5FA;
-    padding: 10px;
-    border-radius: 12px;
-    text-align: center;
+#matheus img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid #4A5A6A;
+    object-fit: cover;
 }
 
-a:hover {
-    color: #F59E0B;           
-    text-decoration: underline; 
+#matheus figcaption {
+    font-size: 0.8em;
+    color: #ccc;
+    margin-top: 10px;
 }
 
-.obliquo {
-    font-style: oblique;
+.sidebar h2 {
+    color: #fff;
+    font-size: 1.2em;
+    text-transform: uppercase;
+    border-bottom: 2px solid #4A5A6A;
+    padding-bottom: 5px;
+    margin-top: 25px;
 }
 
-#educacao {
+.sidebar ul, .sidebar ol {
     list-style-position: inside;
     padding-left: 0;
 }
 
-ul li, ol li {
+.sidebar li {
     margin-bottom: 10px;
+    line-height: 1.5;
 }
 
-a {
-    text-decoration: none;  
+.main-content {
+    padding: 40px;
+    flex: 2;
 }
 
+.main-content h1 {
+    font-size: 3em;
+    margin: 0;
+    font-weight: 700;
+    color: #2D3E50;
+}
 
-footer {
-    background: #1F2937;
-    text-align: center;
-    padding: 15px;
+.contact-info {
+    display: flex;
+    gap: 25px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+}
+
+.contact-info a, .contact-info p {
+    margin: 0;
+    text-decoration: none;
+    color: #555;
     font-size: 0.9em;
 }
 
-.icon{
-     width: 30px;   
-     height: 30px;
+.contact-info a:hover {
+    color: #0056b3;
+    text-decoration: underline;
 }
 
-.container {
-  background-color: white;
-  display: flex;
-  place-content: center;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-  width: 50px;
-  height: 50px;
-  align-items: center;
-  margin: auto;
-}
-
-.italic{
+.obliquo {
     font-style: italic;
 }
-
-.bold{
+.italic {
+    font-style: italic;
+}
+.bold {
     font-weight: bold;
 }
 
-#hab{
-    list-style-position: inside;
+.main-content h2 {
+    font-size: 1.2em;
+    text-transform: uppercase;
+    color: #2D3E50;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 5px;
+    margin-top: 30px;
+}
+
+#educacao, #linksad {
+    list-style: none;
     padding-left: 0;
 }
 
-#hob{
-    list-style-position: inside;
-    padding-left: 0;
+#educacao li {
+    margin-bottom: 15px;
 }
 
-#linksad{
-    list-style-position: inside;
-    padding-left: 0;
+.ods-image {
+    margin: 10px 0;
+}
+
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #e0e0e0;
+    font-size: 0.9em;
+    color: #666;
+}
+
+/*Responsividades*/
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+    }
+    
+    .resume-container {
+        flex-direction: column;
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .sidebar {
+        max-width: 100%;
+    }
+    
+    .main-content h1 {
+        font-size: 2.2em;
+        text-align: center;
+    }
+
+    .contact-info {
+        justify-content: center;
+    }
 }
