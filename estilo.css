@@ -1,0 +1,120 @@
+@font-face { font-family: Bricolage; src: url(fontes/bricolage.woff2) format('woff2'); font-weight: 200 800; font-display: swap }
+@font-face { font-family: Instrument; src: url(fontes/instrument.woff2) format('woff2'); font-weight: 400 700; font-display: swap }
+
+:root {
+  --fundo: #e8eff4; --placa: #ffffff; --tinta: #101b28; --apoio: #465a6d; --linha: #c3d0da;
+  --agua: #0a7467; --agua-texto: #ffffff; --lado: #a9bccb;
+  color-scheme: light;
+}
+:root[data-tema=escuro] {
+  --fundo: #101b28; --placa: #192939; --tinta: #eef4f8; --apoio: #a9bccb; --linha: #30465a;
+  --agua: #64e4c4; --agua-texto: #0c2a28; --lado: #23605a;
+  color-scheme: dark;
+}
+[data-tema=escuro] .so-claro, [data-tema=claro] .so-escuro { display: none }
+
+* { box-sizing: border-box; margin: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem }
+body { background: var(--fundo); color: var(--tinta); font: 1.0625rem/1.6 Instrument, system-ui, sans-serif; overflow-x: hidden }
+img { display: block; max-width: 100%; height: auto }
+h1, h2, h3, .nome { font-family: Bricolage, system-ui, sans-serif; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance }
+a { color: inherit; text-decoration-color: var(--agua); text-underline-offset: .25em; text-decoration-thickness: 2px }
+a:hover { color: var(--agua) }
+:focus-visible { outline: 3px solid var(--agua); outline-offset: 3px }
+button { font: inherit; color: inherit; cursor: pointer }
+.pular { position: absolute; left: -99rem; background: var(--placa); padding: .75rem 1rem; z-index: 9 }
+.pular:focus { left: 1rem; top: 1rem }
+
+.topo, main > section, .contato { width: min(100% - 2.5rem, 74rem); margin-inline: auto }
+.topo { display: flex; align-items: center; gap: 1.75rem; padding-block: 1.25rem }
+.nome { font-weight: 700; font-size: 1.2rem; text-decoration: none; margin-right: auto }
+.topo nav { display: flex; gap: 1.5rem }
+.topo nav a { text-decoration: none; padding-block: .6rem }
+#tema { background: none; border: 1px solid var(--linha); border-radius: 6px; padding: .5rem .85rem }
+#tema:hover { border-color: var(--agua) }
+
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; padding-block: 2rem 5rem }
+.abertura h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 750; letter-spacing: -.035em; line-height: .98 }
+.fala > p { margin-top: 1.5rem; max-width: 30rem; font-size: 1.2rem; color: var(--apoio) }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; color: var(--tinta) }
+.fala > .acoes { font-size: 1.0625rem; color: var(--tinta) }
+.botao { background: var(--agua); color: var(--agua-texto); font-weight: 600; text-decoration: none; padding: .7rem 1.15rem; border-radius: 6px }
+.botao:hover { color: var(--agua-texto); text-decoration: underline; text-decoration-color: currentColor }
+
+/* A pilha: três placas de 400px que se abrem ao escolher uma camada */
+.demo { display: grid; justify-items: center }
+.pilha { --lado-placa: 400px; position: relative; width: 100%; height: 540px }
+.placa {
+  position: absolute; left: 50%; top: 50%; width: var(--lado-placa); height: var(--lado-placa);
+  margin: calc(var(--lado-placa) / -2) 0 0 calc(var(--lado-placa) / -2);
+  background: var(--placa); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; cursor: pointer;
+  transform: translateY(var(--y)) scaleY(.56) rotate(45deg) scale(.86);
+  box-shadow: 7px 7px 0 var(--lado);
+  transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .3s
+}
+.placa img { width: 100%; height: 100%; object-fit: cover }
+.placa pre { font: 500 .9rem/1.55 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; padding: 1.4rem 1.5rem; white-space: pre }
+.dados { --y: 120px } .codigo { --y: 0px; } .tela { --y: -120px }
+.codigo { color: var(--agua) }
+.pilha:not([data-camada=todas]) .placa { opacity: 0; pointer-events: none }
+.pilha[data-camada=dados] .dados, .pilha[data-camada=codigo] .codigo, .pilha[data-camada=tela] .tela { opacity: 1; pointer-events: auto; transform: none; z-index: 2 }
+.camadas { display: flex; flex-wrap: wrap; justify-content: center; border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; background: var(--placa) }
+.camadas button { background: none; border: 0; padding: .6rem 1rem }
+.camadas button + button { border-left: 1px solid var(--linha) }
+.camadas [aria-pressed=true] { background: var(--agua); color: var(--agua-texto); font-weight: 600 }
+.camadas button:focus-visible { outline-offset: -4px; outline-color: currentColor }
+.legenda { margin-top: .9rem; color: var(--apoio); text-align: center; min-height: 3.2em; max-width: 26rem }
+
+h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700 }
+.projetos { padding-block: 3rem }
+.projeto { margin-top: 3rem }
+.projeto h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); font-weight: 700 }
+.projeto p { margin-top: 1rem; max-width: 62ch }
+.projeto .acoes { margin-top: 1.5rem }
+.feito { color: var(--apoio) }
+.telas { position: relative }
+.grande { border-radius: 10px; border: 1px solid var(--linha) }
+.largo .telas { padding-right: 9%; padding-bottom: 3rem }
+.celular { position: absolute; right: 0; bottom: 0; width: 17%; border-radius: 14px; border: 5px solid var(--tinta) }
+.largo .texto { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem; margin-top: 1.5rem }
+.largo .texto p:first-child { margin-top: 0 }
+.lado { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: center; margin-top: 6rem }
+.inverso .telas { order: 2; display: grid; gap: 1rem }
+.inverso { grid-template-columns: 1fr 1.35fr }
+.outros { margin-top: 6rem }
+.outros h3 { font-size: 1.6rem }
+.outros ul { list-style: none; padding: 0; margin-top: 1rem }
+.outros li { display: grid; grid-template-columns: 1fr 1.6fr; gap: .25rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--linha) }
+.outros li a { font-weight: 600; justify-self: start }
+.outros span { color: var(--apoio) }
+
+.sobre { padding-block: 4rem 5rem }
+.colunas { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; margin-top: 2rem }
+.colunas h3 { font-size: 1.35rem }
+.colunas h3 + p { margin: .6rem 0 2rem; max-width: 60ch }
+dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: .9rem 1.5rem; align-content: start }
+dt { font-weight: 600 } dd { color: var(--apoio) }
+
+.contato { border-top: 1px solid var(--linha); padding-block: 3rem 4rem }
+.contato ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .75rem 2.5rem; margin-top: 1.25rem; font-size: 1.15rem }
+.contato li { overflow-wrap: anywhere }
+
+@media (max-width: 60rem) {
+  .abertura, .lado, .inverso, .colunas { grid-template-columns: minmax(0, 1fr) }
+  .abertura { padding-top: 1rem }
+  .inverso .telas { order: 0 }
+  .lado { gap: 1.5rem; margin-top: 4rem }
+  .largo .texto, .outros li { grid-template-columns: minmax(0, 1fr); gap: .75rem }
+}
+@media (max-width: 40rem) {
+  .topo { flex-wrap: wrap; gap: .25rem 1.5rem }
+  .topo nav { order: 3; width: 100% }
+  .pilha { --lado-placa: 310px; height: 400px }
+  .placa pre { font-size: .72rem; padding: 1rem }
+  .dados { --y: 88px } .tela { --y: -88px }
+  .camadas button { padding: .65rem .8rem }
+  .largo .telas { padding-right: 6% }
+  .contato ul { font-size: 1rem }
+  dl { grid-template-columns: 1fr; gap: .1rem } dd { margin-bottom: .9rem }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } html { scroll-behavior: auto } }

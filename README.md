@@ -1,41 +1,26 @@
-# Currículo Digital - Matheus Oliveira Costa
+# Portfólio de Matheus Oliveira Costa
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+Site com meus projetos de dados, back-end e interface.
 
-Este é um projeto de um currículo pessoal desenvolvido inteiramente com **HTML5** e **CSS3**. O objetivo é apresentar informações profissionais de forma clara, moderna e acessível em qualquer dispositivo.
+**No ar:** https://matheusoliveiracosta.github.io/Curriculumvitae.github.io/
 
-O layout utiliza **Flexbox** para criar uma estrutura responsiva de duas colunas, com uma barra lateral para informações de destaque e uma área de conteúdo principal para detalhes de experiência e educação.
+![Abertura do portfólio, com uma tela do CoinView separada em dados, código e interface](img/previa.png)
 
-<br>
+## Como funciona
 
-<img width="796" height="1045" alt="matheusoliveiracosta github io_Curriculumvitae github io_" src="https://github.com/user-attachments/assets/c0b20758-3a90-4b08-9e8d-b6b4f0bf5d47" />
+A abertura mostra um fundo do CoinView em três camadas: os dados coletados, o código que faz a conta e a tela pronta. Os botões abrem cada uma.
 
-<br>
+- **HTML, CSS e JavaScript puros.** Não precisa instalar nem compilar nada.
+- **Modo claro e escuro.** Começa no modo do aparelho e lembra a escolha.
+- **Celular e teclado.** O layout se adapta à tela, e quem prefere menos movimento não vê animação.
 
-## ✨ Funcionalidades
+## Arquivos
 
--   **Layout Responsivo**: O design se adapta perfeitamente a desktops, tablets e celulares.
--   **Design de Duas Colunas**: Organização visual clara que separa informações de contato e habilidades da experiência profissional e educação.
--   **HTML Semântico**: Estrutura HTML bem organizada, que melhora a acessibilidade e o SEO.
--   **Fácil de Customizar**: O conteúdo pode ser facilmente alterado no arquivo `index.html` e o estilo (cores, fontes) no arquivo `styles.css`.
+| Arquivo | O que tem |
+| --- | --- |
+| `index.html` | Textos e projetos |
+| `estilo.css` | Cores, letras e layout |
+| `pagina.js` | Troca de modo e abertura das camadas |
+| `img/` e `fontes/` | Telas dos projetos e fontes |
 
-## 🛠️ Tecnologias Utilizadas
-
--   **HTML5**: Para a estruturação e conteúdo da página.
--   **CSS3**: Para estilização, layout (Flexbox) e responsividade.
-
-## 📂 Estrutura do Projeto
-```
-/
-|-- index.html          # Arquivo principal com o conteúdo do currículo
-|-- styles.css          # Arquivo com todos os estilos da página
-|-- /imagens/           # Pasta para suas imagens (foto, ícones de projetos)
-|   |-- transferir.jpg
-|   |-- vida_terrestre.svg
-|-- /icons/             # Pasta para os ícones de contato
-|   |-- email2.png
-|   |-- linkedin2.png
-|   |-- home2.png
-|-- README.md           # Este arquivo
-```
+Para ver no computador, abra `index.html` no navegador.

@@ -1,98 +1,174 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matheus Oliveira Costa</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Oliveira Costa: dados, código e interface</title>
+<meta name="description" content="Portfólio de Matheus Oliveira Costa, estudante de Engenharia de Software na UTFPR. Projetos de dados, back-end e interface.">
+<meta property="og:title" content="Matheus Oliveira Costa">
+<meta property="og:description" content="Transformo dados em telas que qualquer pessoa entende.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://matheusoliveiracosta.github.io/Curriculumvitae.github.io/img/previa.png">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+<script>
+try { var t = localStorage.getItem('tema'); if (t) document.documentElement.dataset.tema = t } catch (e) {}
+if (!document.documentElement.dataset.tema) document.documentElement.dataset.tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro'
+</script>
 </head>
 <body>
+<a class="pular" href="#projetos">Pular para os projetos</a>
+<header class="topo">
+  <a class="nome" href="#inicio">Matheus Oliveira Costa</a>
+  <nav aria-label="Seções">
+    <a href="#projetos">Projetos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button id="tema" type="button">Modo escuro</button>
+</header>
 
-    <div class="resume-container">
-        <aside class="sidebar">
-            <figure id="matheus">
-                <img src="./imagens/transferir.jpg" alt="perfil">
-                <figcaption>Dono desse Curriculum Vitae</figcaption>
-            </figure>
+<main>
+<section class="abertura" id="inicio">
+  <div class="fala">
+    <h1>Transformo dados em telas que qualquer pessoa entende</h1>
+    <p>Estudo Engenharia de Software na UTFPR e trabalho nas três partes de um produto: os dados, o código e a interface.</p>
+    <p class="acoes"><a class="botao" href="#projetos">Ver projetos</a> <a href="https://www.linkedin.com/in/matheus-oliveira-costa-9b81352b0">Falar comigo no LinkedIn</a></p>
+  </div>
 
-            <section>
-                <h2>Resumo</h2>
-                <p class="italic">Sou estudante universitário de engenharia de software no 4º período, possuo apenas experiências informais como projetos pessoais entre os quais: Desenvolvimento Web de formulário de registro de usuário, menu web de cafeteria, página web de um tributo, documentação web técnica de python, desenvolvimento de banco de dados com mySQL, Projeto de registro e venda de carros com Java e Swing.</p>
-            </section>
-            
-            <section>
-                <h2>Habilidades</h2>
-                <ol id="hab">
-                    <li>Desenvolvimento full-stack</li>
-                    <li>Git/Github</li>
-                    <li>Java</li>
-                    <li>HTML, CSS, Javascript</li>
-                </ol>
-            </section>
+  <div class="demo">
+    <div class="pilha" id="pilha" data-camada="todas">
+      <div class="placa dados" data-placa="dados"><pre><code>{
+  "i": "MXRF11",
+  "n": "Maxi Renda FII",
+  "k": "FII",
+  "p": 8.8,
+  "d": 2.09,
+  "m": 6.9,
+  "t": 15267648,
+  "g": [8.2318, 8.2813, 8.3703,
+        8.5979, 8.865, 8.865, 8.8,
+        8.8, 8.8, 8.76, 8.75, 8.73,
+        8.67, 8.5, 8.53, 8.55, 8.42,
+        8.39, 8.31, 8.44, 8.59, 8.62,
+        8.8]
+}</code></pre></div>
+      <div class="placa codigo" data-placa="codigo"><pre><code>def pct(atual, anterior):
+    if not atual or not anterior:
+        return None
+    return round(
+        (atual / anterior - 1) * 100, 2)
 
-            <section>
-                <h2>Hobbies</h2>
-                <ul id="hob">
-                    <li>Estudar</li>
-                    <li>Cozinhar</li>
-                    <li>Desenhar</li>
-                </ul>
-            </section>
-        </aside>
 
-        <main class="main-content">
-            <header>
-                <h1>Matheus Oliveira Costa</h1>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <img src="./icons/email2.png" alt="email" class="icon">
-                        <a href="mailto:matheusoliveiracosta@alunos.utfpr.edu.br" target="_blank">E-mail</a>
-                    </div>
-                    <div class="contact-item">
-                        <img src="./icons/linkedin2.png" alt="linkedin" class="icon">
-                        <a href="https://www.linkedin.com/in/matheus-oliveira-costa-9b81352b0/" target="_blank">LinkedIn</a>
-                    </div>
-                    <div class="contact-item">
-                        <img src="./icons/home2.png" alt="home" class="icon">
-                        <p class="obliquo">Bandeirantes, Paraná</p>
-                    </div>
-                </div>
-            </header>
+inicio = (h.index[-1]
+          - pd.DateOffset(days=30))
+mes = h[h.index >= inicio]["Close"]
 
-            <section>
-                <h2>Educação</h2>
-                <ul id="educacao">
-                    <li>
-                        <strong>Curso:</strong> Bacharelado Engenharia de Software <br>
-                        <strong>Período:</strong> 2024-1 - 2028-1
-                    </li>
-                    <li>
-                        <strong>Formação:</strong> Ensino Médio Completo <br>
-                        <strong>Período:</strong> 2020 - 2023
-                    </li>
-                </ul>
-            </section>
-
-            <section>
-                <h2>Links Adicionais</h2>
-                <ul id="linksad">
-                    <li><a href="https://github.com/MatheusOliveiraCosta" target="_blank">Github</a></li>
-                </ul>
-            </section>
-            
-            <section>
-                <h2>ODS que pretendo contribuir</h2>
-                <figure class="ods-image">
-                    <img src="./imagens/vida_terrestre.svg" alt="vida" height="100">
-                </figure>
-            </section>
-
-            <footer class="bold">
-                <p>CV - Matheus Costa - 2025</p>
-            </footer>
-        </main>
+item["m"] = pct(
+    x["close"], float(mes.iloc[0]))
+item["g"] = resumir(mes.tolist())</code></pre></div>
+      <div class="placa tela" data-placa="tela">
+        <img class="so-claro" src="img/ativo-claro.webp" width="788" height="790" alt="Tela do CoinView: Maxi Renda FII a R$ 8,80, com o gráfico dos últimos 30 dias">
+        <img class="so-escuro" src="img/ativo-escuro.webp" width="788" height="790" alt="Tela do CoinView: Maxi Renda FII a R$ 8,80, com o gráfico dos últimos 30 dias">
+      </div>
     </div>
+    <div class="camadas" role="group" aria-label="Escolha uma camada do CoinView">
+      <button type="button" data-ver="todas" aria-pressed="true">Tudo junto</button>
+      <button type="button" data-ver="dados" aria-pressed="false">Dados</button>
+      <button type="button" data-ver="codigo" aria-pressed="false">Código</button>
+      <button type="button" data-ver="tela" aria-pressed="false">Tela</button>
+    </div>
+    <p class="legenda" id="legenda" aria-live="polite">Um fundo do CoinView visto por dentro. Escolha uma camada para abrir.</p>
+  </div>
+</section>
 
+<section class="projetos" id="projetos">
+  <h2>Projetos</h2>
+
+  <article class="projeto largo">
+    <div class="telas">
+      <img class="grande so-claro" src="img/coinview-claro.webp" width="1600" height="1000" alt="Painel do CoinView com maiores altas, quedas e a lista de ativos" loading="lazy">
+      <img class="grande so-escuro" src="img/coinview-escuro.webp" width="1600" height="1000" alt="Painel do CoinView com maiores altas, quedas e a lista de ativos" loading="lazy">
+      <img class="celular" src="img/coinview-celular.webp" width="520" height="1125" alt="CoinView no celular" loading="lazy">
+    </div>
+    <div class="texto">
+      <h3>CoinView</h3>
+      <div>
+        <p>Mais de 27 mil ativos explicados para quem está começando a investir: criptomoedas, moedas de países e fundos. Mostra o preço, a tendência e o que os números querem dizer.</p>
+        <p><strong>Uma decisão:</strong> moedas diferentes podem ter a mesma sigla. Por isso, o preço ao vivo só aparece quando o valor da Binance é parecido com o do CoinGecko.</p>
+        <p class="feito">Feito com Python, FastAPI, React, Tailwind CSS e GitHub Actions</p>
+        <p class="acoes"><a class="botao" href="https://coinview-brasil.vercel.app">Abrir o CoinView</a> <a href="https://github.com/MatheusOliveiraCosta/Analise_cotacoes">Ver o código</a></p>
+      </div>
+    </div>
+  </article>
+
+  <article class="projeto lado">
+    <div class="telas">
+      <img class="grande" src="img/ecomonitor.webp" width="1440" height="1420" alt="Painel do EcoMonitor com o histórico do desmatamento e o mapa por estado" loading="lazy">
+    </div>
+    <div class="texto">
+      <h3>EcoMonitor Brasil</h3>
+      <p>O desmatamento no país desde 2008, por estado e bioma, comparado com o clima e com projeção de tendência. Os dados são públicos, do INPE e do INMET.</p>
+      <p><strong>Uma decisão:</strong> o site lê arquivos já calculados, sem esperar um banco de dados. Se uma atualização falha, os dados anteriores continuam no ar.</p>
+      <p>Projeto em grupo na UTFPR, com a extensão Despertar para a Ciência.</p>
+      <p class="feito">Feito com Vue 3, TypeScript, FastAPI, PostgreSQL e Docker</p>
+      <p class="acoes"><a class="botao" href="https://ecomonitor-brasil.vercel.app">Abrir o EcoMonitor</a> <a href="https://github.com/MatheusOliveiraCosta/Dashboard-Preditivo-de-Desmatamento">Ver o código</a></p>
+    </div>
+  </article>
+
+  <article class="projeto lado inverso">
+    <div class="telas">
+      <img class="grande" src="img/obras.webp" width="1600" height="925" alt="Painel Controle de Obras com orçamento, custo e avanço de três obras" loading="lazy">
+      <img class="grande" src="img/obras-evolucao.webp" width="1600" height="925" alt="Página de evolução mensal do Controle de Obras" loading="lazy">
+    </div>
+    <div class="texto">
+      <h3>Controle de Obras</h3>
+      <p>Painel de Power BI que responde se o dinheiro vai dar, se a obra está no prazo e quando o problema começou.</p>
+      <p><strong>O que ele revela:</strong> no exemplo, ainda sobram R$ 164 mil do orçamento. Só que cada R$ 1,00 gasto virou R$ 0,89 de obra, e o custo final passa do previsto em cerca de R$ 104 mil.</p>
+      <p>Os dados são fictícios. Testes automáticos conferem as contas a cada mudança.</p>
+      <p class="feito">Feito com Power BI, DAX, Power Query e Python</p>
+      <p class="acoes"><a class="botao" href="https://github.com/MatheusOliveiraCosta/Acompanhamento-de-obras">Ver o painel e o código</a></p>
+    </div>
+  </article>
+
+  <div class="outros">
+    <h3>Outros projetos</h3>
+    <ul>
+      <li><a href="https://github.com/MatheusOliveiraCosta/Projeto_backend2">Sistema de biblioteca</a><span>Livros, leitores e empréstimos, com permissões para três perfis. Node.js, React e MySQL.</span></li>
+      <li><a href="https://github.com/MatheusOliveiraCosta/Teste-Tecnico-Full-Stack">Agendamento para clínica</a><span>Bloqueia feriados, fins de semana e horários ocupados. Node.js e MySQL.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <h2>Sobre</h2>
+  <div class="colunas">
+    <div>
+      <h3>Design na Unect Jr.</h3>
+      <p>Sou assessor de design na empresa júnior. Desenhei no Figma cinco telas principais do UnectOS e 24 variações, para quando os dados carregam, faltam ou dão erro.</p>
+      <h3>Extensão MEI-U, na UTFPR</h3>
+      <p>Desenvolvi em Vue um painel de acompanhamento de pacientes. Usei dados simulados para avançar na tela enquanto a API era construída.</p>
+    </div>
+    <dl>
+      <dt>Formação</dt><dd>Engenharia de Software, UTFPR em Cornélio Procópio. Conclusão prevista para dezembro de 2027.</dd>
+      <dt>Dados</dt><dd>Python, pandas, SQL, Power BI, DAX e Power Query</dd>
+      <dt>Back-end</dt><dd>FastAPI, Node.js, Java e Spring Boot</dd>
+      <dt>Front-end e design</dt><dd>React, Vue, TypeScript, Tailwind CSS e Figma</dd>
+      <dt>Idiomas</dt><dd>Português e inglês intermediário, com leitura técnica avançada</dd>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer class="contato" id="contato">
+  <h2>Vamos conversar</h2>
+  <ul>
+    <li><a href="https://www.linkedin.com/in/matheus-oliveira-costa-9b81352b0">LinkedIn</a></li>
+    <li><a href="mailto:matheusoliveiracosta@alunos.utfpr.edu.br">matheusoliveiracosta@alunos.utfpr.edu.br</a></li>
+    <li><a href="https://github.com/MatheusOliveiraCosta">GitHub</a></li>
+  </ul>
+</footer>
+<script src="pagina.js"></script>
 </body>
 </html>
