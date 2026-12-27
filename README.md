@@ -2,7 +2,7 @@
 
 Site com meus projetos de dados, back-end e interface.
 
-**No ar:** https://matheusoliveiracosta.github.io/Curriculumvitae.github.io/
+**No ar:** https://matheusoliveiracosta.github.io/
 
 ![Abertura do portfólio, com uma tela do CoinView separada em dados, código e interface](img/previa.png)
 
