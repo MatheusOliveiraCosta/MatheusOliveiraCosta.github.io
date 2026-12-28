@@ -8,7 +8,7 @@ Site com meus projetos de dados, back-end e interface.
 
 ## Como funciona
 
-A abertura mostra um fundo do CoinView em três camadas: os dados coletados, o código que faz a conta e a tela pronta. Os botões abrem cada uma.
+A abertura mostra um fundo do CoinView em três camadas: os dados coletados, o código que faz a conta e a tela pronta. A rolagem abre uma de cada vez, e um diamante gira ao fundo e desce junto com a página.
 
 - **HTML, CSS e JavaScript puros.** Não precisa instalar nem compilar nada.
 - **Modo claro e escuro.** Começa no modo do aparelho e lembra a escolha.
@@ -21,6 +21,7 @@ A abertura mostra um fundo do CoinView em três camadas: os dados coletados, o c
 | `index.html` | Textos e projetos |
 | `estilo.css` | Cores, letras e layout |
 | `pagina.js` | Troca de modo e abertura das camadas |
+| `diamante.js` | Diamante 3D do fundo, sem biblioteca |
 | `img/` e `fontes/` | Telas dos projetos e fontes |
 
 Para ver no computador, abra `index.html` no navegador.
