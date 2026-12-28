@@ -33,46 +33,49 @@ button { font: inherit; color: inherit; cursor: pointer }
 #tema { background: none; border: 1px solid var(--linha); border-radius: 6px; padding: .5rem .85rem }
 #tema:hover { border-color: var(--agua) }
 
-.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; padding-block: 2rem 5rem }
-.abertura h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 750; letter-spacing: -.035em; line-height: .98 }
-.fala > p { margin-top: 1.5rem; max-width: 30rem; font-size: 1.2rem; color: var(--apoio) }
+/* A abertura é contada pela rolagem: a pilha fica parada e os textos passam ao lado */
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2rem }
+.palco { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100svh; display: grid; align-items: center }
+.passos { grid-column: 1; grid-row: 1 }
+.passo { min-height: 100svh; display: grid; align-content: center; padding-block: 2rem }
+.passo:first-child { min-height: calc(100svh - 5.5rem) }
+.passo h1 { font-size: clamp(2.6rem, 5.4vw, 4.6rem); font-weight: 750; letter-spacing: -.035em; line-height: .98 }
+.passo h2 { font-size: clamp(2.2rem, 4vw, 3.4rem) }
+.passo p { margin-top: 1.5rem; max-width: 30rem; font-size: 1.2rem; color: var(--apoio) }
+/* O diamante fica atrás de tudo; diamante.js cuida da posição e do giro */
+.diamante { position: fixed; left: 0; top: 0; z-index: -1; pointer-events: none }
+#diamante-palco { display: none }
+/* Entrada suave das seções; a classe só é posta pelo pagina.js */
+.surge { opacity: 0; transform: translateY(1.75rem); transition: opacity .9s ease-out, transform .9s cubic-bezier(.2, .7, .2, 1) }
+.surge.visto { opacity: 1; transform: none }
 .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; color: var(--tinta) }
-.fala > .acoes { font-size: 1.0625rem; color: var(--tinta) }
+.passo .acoes { font-size: 1.0625rem; color: var(--tinta) }
 .botao { background: var(--agua); color: var(--agua-texto); font-weight: 600; text-decoration: none; padding: .7rem 1.15rem; border-radius: 6px }
 .botao:hover { color: var(--agua-texto); text-decoration: underline; text-decoration-color: currentColor }
 
-/* A pilha: três placas que se abrem ao escolher uma camada.
-   O lado da placa acompanha o espaço livre (cqi = largura de .demo, svh = altura da tela), até 400px */
+/* A pilha: três placas; a rolagem abre uma de cada vez, sem cortes.
+   O lado da placa acompanha o espaço livre (cqi = largura de .demo, svh = altura da tela), até 360px */
 .demo { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; container-type: inline-size }
 .pilha {
-  --lado-placa: min(400px, 100cqi - 8px, max(260px, 80svh)); --escala: .86; --passo: .3;
+  --lado-placa: min(360px, 66cqi, max(260px, 80svh)); --escala: .86; --passo: .3;
   position: relative; width: 100%; height: calc(var(--lado-placa) * 1.35)
 }
 .placa {
   position: absolute; left: 50%; top: 50%; width: var(--lado-placa); height: var(--lado-placa);
   margin: calc(var(--lado-placa) / -2) 0 0 calc(var(--lado-placa) / -2);
-  background: var(--placa); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; cursor: pointer;
-  transform: translateY(var(--y)) scaleY(.56) rotate(45deg) scale(var(--escala));
+  background: var(--placa); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden;
+  --t: 1; /* 1 = deitada na pilha, 0 = aberta de frente; pagina.js muda aos poucos */
+  transform: translateY(calc(var(--y) * var(--t))) scaleY(calc(1 - .44 * var(--t))) rotate(calc(45deg * var(--t))) scale(calc(1 - (1 - var(--escala)) * var(--t)));
   box-shadow: 7px 7px 0 var(--lado);
-  transition: transform .55s cubic-bezier(.2, .8, .2, 1), opacity .3s
 }
 .placa img { width: 100%; height: 100%; object-fit: cover }
 .placa pre { font: 500 calc(var(--lado-placa) * .036)/1.55 ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace; padding: 5.6% 6%; white-space: pre }
 .dados { --y: calc(var(--lado-placa) * var(--passo)) } .codigo { --y: 0px } .tela { --y: calc(var(--lado-placa) * var(--passo) * -1) }
 .codigo { color: var(--agua) }
-.pilha:not([data-camada=todas]) .placa { opacity: 0; pointer-events: none }
-.pilha[data-camada=dados] .dados, .pilha[data-camada=codigo] .codigo, .pilha[data-camada=tela] .tela { opacity: 1; pointer-events: auto; transform: none; z-index: 2 }
-.camadas { display: flex; flex-wrap: wrap; gap: 1px; max-width: 100%; border: 1px solid var(--linha); border-radius: 6px; overflow: hidden; background: var(--linha) }
-.camadas button { flex: 1 0 auto; background: var(--placa); border: 0; padding: .6rem 1rem }
-.camadas [aria-pressed=true] { background: var(--agua); color: var(--agua-texto); font-weight: 600 }
-.camadas button:focus-visible { outline-offset: -4px; outline-color: currentColor }
-.legenda { margin-top: .9rem; color: var(--apoio); text-align: center; min-height: 3.2em; max-width: 26rem }
 /* Espaço estreito: a pilha girada encolhe para caber, e a placa aberta usa a largura toda */
 @container (max-width: 31rem) {
   .pilha { height: calc(var(--lado-placa) * 1.12) }
   .placa { --escala: .68; --passo: .24 }
-  .camadas { width: 100%; max-width: 26rem }
-  .camadas button { padding: .65rem .35rem; font-size: .95rem }
 }
 
 h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700 }
@@ -110,8 +113,18 @@ dt { font-weight: 600 } dd { color: var(--apoio) }
 .contato li { overflow-wrap: anywhere }
 
 @media (max-width: 60rem) {
-  .abertura, .lado, .inverso, .colunas { grid-template-columns: minmax(0, 1fr) }
-  .abertura { padding-top: 1rem }
+  .lado, .inverso, .colunas { grid-template-columns: minmax(0, 1fr) }
+  .abertura { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  .palco { grid-column: 1; grid-row: auto; height: 46svh; z-index: 1; background: var(--fundo) }
+  .passos { grid-row: auto }
+  .passo { min-height: 62svh; align-content: start; padding-block: 1.5rem 3rem }
+  .passo:first-child { min-height: 50svh }
+  .passo h1 { font-size: clamp(2.2rem, 9.5vw, 3.6rem) }
+  .passo p { font-size: 1.0625rem; margin-top: 1rem }
+  .palco .pilha { height: 44svh; --lado-placa: min(300px, 32svh, 100cqi - 8px); --escala: .72; --passo: .24 }
+  #diamante-palco { display: block; position: absolute; left: calc(50% - 50vw); width: 100vw; height: 100%; z-index: 0; mask-image: linear-gradient(transparent, #000 7%, #000 90%, transparent) }
+  .palco::after { content: ''; position: absolute; inset: 100% 0 auto; height: 2.5rem; background: linear-gradient(var(--fundo), transparent); pointer-events: none }
+  .palco .demo { position: relative }
   .inverso .telas { order: 0 }
   .lado { gap: 1.5rem; margin-top: 4rem }
   .largo .texto, .outros li { grid-template-columns: minmax(0, 1fr); gap: .75rem }
@@ -120,7 +133,7 @@ dt { font-weight: 600 } dd { color: var(--apoio) }
   .topo { flex-wrap: wrap; gap: .25rem .75rem }
   .nome { flex: 1 1 0 }
   .topo nav { order: 3; width: 100% }
-  .fala > p { max-width: none }
+  .passo p { max-width: none }
   .acoes { justify-content: center; gap: .5rem 1.5rem }
   .acoes .botao { flex: 1 1 100%; text-align: center }
   .acoes a:not(.botao) { padding-block: .5rem }
